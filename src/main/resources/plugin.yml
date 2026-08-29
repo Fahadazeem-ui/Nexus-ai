@@ -1,0 +1,13 @@
+name: NexusAI
+version: 1.1.0
+main: com.nexusai.plugin.NexusAIPlugin
+api-version: '1.21'
+author: NexusAI
+commands:
+  nexusai:
+    description: NexusAI server companion status
+    usage: /nexusai [status|reload]
+    permission: nexusai.admin
+permissions:
+  nexusai.admin:
+    default: op

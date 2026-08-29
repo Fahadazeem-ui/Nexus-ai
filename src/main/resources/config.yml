@@ -1,0 +1,5 @@
+backend:
+  enabled: true
+  url: http://localhost:3000
+  shared-secret: CHANGE_ME
+  heartbeat-seconds: 15
