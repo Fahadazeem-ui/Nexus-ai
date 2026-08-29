@@ -9,6 +9,7 @@ public final class BotManager {
     private void tick(){ if(!c.enabled()||!body.isSpawned())return; long now=System.currentTimeMillis(); if(now-lastDecision.get()<c.decisionCooldownMs())return; lastDecision.set(now); }
     public void spawn(){World w=Bukkit.getWorld(c.world()); if(w==null)throw new IllegalStateException("World not found: "+c.world()); body.spawn(new Location(w,c.x(),c.y(),c.z(),c.yaw(),c.pitch()));}
     public void despawn(){body.despawn();}
+    public void shutdown(){ if(task!=-1){ Bukkit.getScheduler().cancelTask(task); task=-1; } despawn(); }
     public String bodyProviderName(){return body.providerName();}
     public void onPlayerChat(String player, String message){
         if(!body.isSpawned()) return;
